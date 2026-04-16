@@ -287,7 +287,9 @@ public class ExamService {
 	public String studentExamList(String number) {
 		
 		//获取学生详细信息
-		Student student = new StudentDaoImpl().getStudentList("SELECT * FROM student WHERE number="+number, null).get(0);
+		List<Object> stuParam = new LinkedList<>();
+		stuParam.add(number);
+		Student student = new StudentDaoImpl().getStudentList("SELECT * FROM student WHERE number=?", stuParam).get(0);
 		
 		String sql = "SELECT * FROM exam WHERE (gradeid=? AND type=1) OR (clazzid=? AND type=2)";
 		

@@ -59,6 +59,11 @@ public class SystemService {
 				new Object[]{user.getPassword(),user.getAccount()});
 	}
 	
+	// Whitelist of allowed column names for system info updates
+	private static final java.util.Set<String> ALLOWED_SYSTEM_COLUMNS = new java.util.HashSet<>(
+		java.util.Arrays.asList("schoolName", "forbidTeacher", "forbidStudent", "noticeTeacher", "noticeStudent")
+	);
+
 	/**
 	 * 修改系统信息
 	 * @param name 修改的名称
@@ -66,6 +71,10 @@ public class SystemService {
 	 * @return 返回修改后的系统信息对象
 	 */
 	public SystemInfo editSystemInfo(String name, String value) {
+		// Validate column name against whitelist to prevent SQL injection
+		if (!ALLOWED_SYSTEM_COLUMNS.contains(name)) {
+			throw new IllegalArgumentException("Invalid system info field: " + name);
+		}
 		//修改数据库
 		dao.update("UPDATE system SET "+name+" = ?", new Object[]{value});
 		//重新加载数据

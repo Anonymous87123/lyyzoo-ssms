@@ -224,7 +224,9 @@ public class StudentService {
 	 */
 	public Student getStudent(String account) {
 		
-		Student student = dao.getStudentList("SELECT * FROM student WHERE number="+account, null).get(0);
+		List<Object> param = new LinkedList<>();
+		param.add(account);
+		Student student = dao.getStudentList("SELECT * FROM student WHERE number=?", param).get(0);
 		
 		return student;
 	}

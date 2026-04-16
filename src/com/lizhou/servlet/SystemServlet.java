@@ -64,11 +64,15 @@ public class SystemServlet extends HttpServlet {
 		String name = request.getParameter("name");
 		String value = request.getParameter("value");
 		
-		SystemInfo sys = service.editSystemInfo(name, value);
-		//放到域中
-    	request.getServletContext().setAttribute("systemInfo", sys);
-    	
-		response.getWriter().write("success");
+		try {
+			SystemInfo sys = service.editSystemInfo(name, value);
+			//放到域中
+	    	request.getServletContext().setAttribute("systemInfo", sys);
+	    	
+			response.getWriter().write("success");
+		} catch (IllegalArgumentException e) {
+			response.getWriter().write("fail");
+		}
 	}
 
 	private void editPasswod(HttpServletRequest request, HttpServletResponse response) throws IOException {

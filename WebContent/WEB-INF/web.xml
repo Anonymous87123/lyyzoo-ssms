@@ -41,6 +41,7 @@
     <url-pattern>/StudentServlet</url-pattern>
     <url-pattern>/SystemServlet</url-pattern>
     <url-pattern>/TeacherServlet</url-pattern>
+    <url-pattern>/PhotoServlet</url-pattern>
   </filter-mapping>
   <servlet>
     <description>登录</description>
